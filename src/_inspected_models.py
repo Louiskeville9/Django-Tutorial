@@ -121,7 +121,6 @@ class DjangoSession(models.Model):
         managed = False
         db_table = 'django_session'
 
-
 class Households(models.Model):
     household_id = models.UUIDField(primary_key=True)
     household_name = models.CharField(max_length=100, blank=True, null=True)
@@ -135,9 +134,9 @@ class Households(models.Model):
 
 class PantryItems(models.Model):
     pantry_id = models.UUIDField(primary_key=True)
-    household_id = models.UUIDField(blank=True, null=True)
-    product_id = models.UUIDField(blank=True, null=True)
-    reciept_item_id = models.UUIDField(blank=True, null=True)
+    household = models.ForeignKey(Households, models.DO_NOTHING, blank=True, null=True)
+    product = models.ForeignKey('Products', models.DO_NOTHING, blank=True, null=True)
+    reciept_item = models.ForeignKey('RecieptItems', models.DO_NOTHING, blank=True, null=True)
     name = models.CharField(max_length=100, blank=True, null=True)
     quantity = models.IntegerField(blank=True, null=True)
     unit = models.CharField(max_length=20, blank=True, null=True)
@@ -177,11 +176,11 @@ class Profiles(models.Model):
 
 class RecieptItems(models.Model):
     reciept_items_id = models.UUIDField(primary_key=True)
-    reciept_id = models.UUIDField(blank=True, null=True)
+    reciept = models.ForeignKey('Reciepts', models.DO_NOTHING, blank=True, null=True)
     raw_text = models.CharField(max_length=4000, blank=True, null=True)
     quantity = models.IntegerField(blank=True, null=True)
     total_price = models.DecimalField(max_digits=10, decimal_places=2, blank=True, null=True)
-    product_id = models.UUIDField(blank=True, null=True)
+    product = models.ForeignKey(Products, models.DO_NOTHING, blank=True, null=True)
     user_confirmed = models.BooleanField(blank=True, null=True)
     discount = models.DecimalField(max_digits=10, decimal_places=2, blank=True, null=True)
 
