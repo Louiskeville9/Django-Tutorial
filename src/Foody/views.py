@@ -3,6 +3,8 @@ from django.shortcuts import render, redirect
 from django.http import HttpResponse
 from django.contrib.auth import authenticate, login
 from django.contrib.auth.models import User
+from django.core.files.storage import default_storage
+from OCR.Ocr_OpenCV import scan_receipt # Import the scan_receipt function from the OCR module
 
 from visits.models import PageVisit # Import custom page visit module
 
@@ -59,13 +61,46 @@ def signup_page_view(request, *args, **kwargs):
         return redirect("/hello-world/")
     return redirect("/")
 
+def recipe_page_view(request, *args, **kwargs):
+    page_title = "Recipes"
+    page_context = {
+        "page_title": page_title
+    }
+    
+    html_template = "recipe.html"
+
+    return render(request, html_template, page_context)
+
+def scan_receipt_page_view(request, *args, **kwargs):
+    page_title = "Scan Receipt"
+    page_context = {
+        "page_title": page_title
+    }
+    if request.method == "POST" and request.FILES.get("receipt"):
+        upload = request.FILES["receipt"]
+        saved_path = default_storage.save(f"receipts/{upload.name}", upload)
+        full_path = default_storage.path(saved_path)
+        page_context["result"] = scan_receipt(full_path)  # Call the scan_receipt function and store the result in the context
+    
+    html_template = "scan.html"
+
+    return render(request, html_template, page_context)
+
+def view_pantry_page_view(request, *args, **kwargs):
+    page_title = "View Pantry"
+    page_context = {
+        "page_title": page_title
+    }
+    html_template = "pantry.html"
+    return render(request, html_template, page_context)
+
 def about_page_view(request, *args, **kwargs):
-    my_title = "My Page"
-    my_context = {
-        "page_title": my_title
+    page_title = "About Us"
+    page_context = {
+        "page_title": page_title
     }
     html_template = "about.html"
-    return render(request, html_template, my_context)  # Return response to server
+    return render(request, html_template, page_context)  # Return response to server
 
 def my_old_home_page_view(request, *args, **kwargs):
     my_title = "My Page"

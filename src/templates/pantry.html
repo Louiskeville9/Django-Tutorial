@@ -1,0 +1,163 @@
+<!DOCTYPE HTML>
+{% load static %}
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>{% block head_title %}Pantry - Foody{% endblock head_title %}</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+        <link rel="stylesheet" href="{% static 'myapp/css/styles.css' %}">
+        <style>
+            .accent { color: #fc8902; }
+            .btn-accent { background-color: #fc8902; border-color: #fc8902; color: #fff; }
+            .btn-accent:hover { background-color: #e07a00; border-color: #e07a00; color: #fff; }
+        </style>
+    </head>
+
+    <body>
+        <div id="HomeHeader">
+            <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+                <div class="container-fluid">
+                    <a class="navbar-brand d-flex allign-items-center gap-2" href="{% url 'home' %}">
+                        <img class="logo" src="{% static 'images/foody-pixel-grocery-bag-bg.png' %}" alt="Foody Logo">
+                        <b class="brand-text">FOODY</b>
+                    </a>
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                            <li class="nav-item"><a class="nav-link" href="{% url 'home' %}">My Household</a></li>
+                            <li class="nav-item"><a class="nav-link" href="{% url 'recipes' %}">Recipes</a></li>
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Quick Access</a>
+                                <ul class="dropdown-menu dropdown-menu-dark navbar-dropdown">
+                                    <li><a class="dropdown-item active" href="{% url 'pantry' %}">View Pantry</a></li>
+                                    <li><a class="dropdown-item" href="{% url 'scan' %}">Scan Receipt</a></li>
+                                    <li><a class="dropdown-item" href="#">Shopping list</a></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li><a class="dropdown-item" href="#">Settings</a></li>
+                                </ul>
+                            </li>
+                            <li class="nav-item"><a class="nav-link" aria-disabled="true">About</a></li>
+                        </ul>
+                        <form class="d-flex" role="search">
+                            <input class="form-control me-2" type="search" placeholder="Find an item..." aria-label="Search"/>
+                            <button class="btn btn-outline-success" type="submit">Go</button>
+                        </form>
+                    </div>
+                </div>
+            </nav>
+        </div>
+
+        <main class="container py-4">
+            <div class="row mb-4 align-items-center">
+                <div class="col">
+                    <h1 class="h3 mb-1">My Pantry</h1>
+                    <p class="text-muted mb-0">Everything you have at home, by location.</p>
+                </div>
+                <div class="col-auto">
+                    <a href="{% url 'scan' %}" class="btn btn-accent"><i class="bi bi-camera"></i> Scan receipt</a>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <!-- The Fridge -->
+                <div class="col-12 col-lg-4">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <span><i class="bi bi-thermometer-snow accent"></i> The Fridge</span>
+                            <span class="badge text-bg-secondary rounded-pill">4</span>
+                        </div>
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <span>Chicken fillets <span class="text-muted small">· 400g</span></span>
+                                <span class="badge text-bg-danger rounded-pill">1 day</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <span>Natural yoghurt <span class="text-muted small">· 500g</span></span>
+                                <span class="badge text-bg-warning rounded-pill">2 days</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <span>Cheddar <span class="text-muted small">· 200g</span></span>
+                                <span class="badge text-bg-success rounded-pill">5 days</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <span>Milk <span class="text-muted small">· 2L</span></span>
+                                <span class="badge text-bg-success rounded-pill">6 days</span>
+                            </li>
+                        </ul>
+                        <div class="card-footer bg-white">
+                            <button class="btn btn-outline-secondary btn-sm w-100"><i class="bi bi-plus-lg"></i> Add item</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- The Freezer -->
+                <div class="col-12 col-lg-4">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <span><i class="bi bi-snow accent"></i> The Freezer</span>
+                            <span class="badge text-bg-secondary rounded-pill">3</span>
+                        </div>
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <span>Peas <span class="text-muted small">· 1kg</span></span>
+                                <span class="badge text-bg-success rounded-pill">Months</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <span>Salmon fillets <span class="text-muted small">· 2 pcs</span></span>
+                                <span class="badge text-bg-success rounded-pill">Months</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <span>Bread <span class="text-muted small">· 1 loaf</span></span>
+                                <span class="badge text-bg-success rounded-pill">Weeks</span>
+                            </li>
+                        </ul>
+                        <div class="card-footer bg-white">
+                            <button class="btn btn-outline-secondary btn-sm w-100"><i class="bi bi-plus-lg"></i> Add item</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- The Cupboards -->
+                <div class="col-12 col-lg-4">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <span><i class="bi bi-door-closed accent"></i> The Cupboards</span>
+                            <span class="badge text-bg-secondary rounded-pill">5</span>
+                        </div>
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <span>Pasta <span class="text-muted small">· 500g</span></span>
+                                <span class="badge text-bg-success rounded-pill">Months</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <span>Rice <span class="text-muted small">· 1kg</span></span>
+                                <span class="badge text-bg-success rounded-pill">Months</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <span>Tinned tomatoes <span class="text-muted small">· 2 tins</span></span>
+                                <span class="badge text-bg-success rounded-pill">Year+</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <span>Olive oil <span class="text-muted small">· 500ml</span></span>
+                                <span class="badge text-bg-success rounded-pill">Months</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <span>Cereal <span class="text-muted small">· 1 box</span></span>
+                                <span class="badge text-bg-warning rounded-pill">2 weeks</span>
+                            </li>
+                        </ul>
+                        <div class="card-footer bg-white">
+                            <button class="btn btn-outline-secondary btn-sm w-100"><i class="bi bi-plus-lg"></i> Add item</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    </body>
+</html>
